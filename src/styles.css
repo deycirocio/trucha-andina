@@ -1,0 +1,89 @@
+@import 'tailwindcss';
+
+/* Tokens del Manual de Identidad Trucha Andina v1.0 (paleta p.12, tipografías p.21-22) */
+@theme {
+  --color-frambuesa: #a52a56; /* primario */
+  --color-sol: #df7e38; /* sol dorado */
+  --color-rio: #329864; /* verde río */
+  /* Neutros: el manual no los define; se asumen (ver README) */
+  --color-ink: #2e2a2b;
+  --color-crema: #fbf5ef; /* tinte muy claro de sol dorado */
+
+  --font-sans: 'Quicksand', ui-sans-serif, system-ui, sans-serif;
+  /* Burgundia (manual). No está en Google Fonts: Fraunces es sustituto hasta tener la licencia. */
+  --font-display: 'Burgundia', 'Fraunces', Georgia, serif;
+
+  --radius-card: 1.5rem;
+  --shadow-soft: 0 14px 36px rgb(46 42 43 / 0.12);
+
+  --animate-rise: rise 0.7s ease-out both;
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(18px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+  }
+  body {
+    @apply text-ink bg-white font-sans antialiased;
+  }
+  /* El manual restringe Burgundia a UNA palabra resaltada: se aplica con la clase .acento */
+  h1,
+  h2,
+  h3 {
+    @apply text-ink font-sans font-bold;
+  }
+  :focus-visible {
+    @apply outline-frambuesa outline-2 outline-offset-2;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  .marquee {
+    animation: marquee 30s linear infinite;
+  }
+  @keyframes marquee {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+  .acento {
+    @apply font-display text-frambuesa font-normal;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-7 py-3 text-sm font-bold transition;
+  }
+  .btn-primario {
+    @apply bg-frambuesa hover:bg-ink text-white;
+  }
+  .btn-secundario {
+    @apply bg-sol text-ink hover:bg-ink hover:text-white;
+  }
+  .reveal {
+    @apply translate-y-4 opacity-0 transition duration-700;
+  }
+  .reveal.visible {
+    @apply translate-y-0 opacity-100;
+  }
+}
